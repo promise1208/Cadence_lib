@@ -1,0 +1,29 @@
+# Cadence 临时与日志文件
+*.log
+*.log,*
+*.jrl
+*.jrl,*
+*.tag
+*.tag,*
+
+# Cadence 备份与锁文件
+*.bak
+*.bak_*
+*.sav
+*.sav,*
+*.SAV
+*.ldb
+*.lck
+*.geo
+*.geo,*
+*.rep
+*.DBK
+*.OBK
+
+# 本机 ODBC DSN 临时备份
+05_cis_database/generated/dsn-backups/
+
+# 操作系统临时文件
+Thumbs.db
+desktop.ini
+.DS_Store

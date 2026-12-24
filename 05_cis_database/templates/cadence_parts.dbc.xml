@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CFGManager>
+  <CISVersion>
+    <Value>CIS Version 16.6</Value>
+  </CISVersion>
+  <LastModifiedTime>0</LastModifiedTime>
+  <AllowDuplicatePartNumbers>0</AllowDuplicatePartNumbers>
+  <PartTypeDelimiter>\</PartTypeDelimiter>
+  <TransferBlankProperties>0</TransferBlankProperties>
+  <AssignTempPartNoAutomatically>1</AssignTempPartNoAutomatically>
+  <TempPartNumberTableName>TMPPRTS</TempPartNumberTableName>
+  <TempPartNumberPrefix>TMP-</TempPartNumberPrefix>
+  <MultiValuesCellDelimiter>,</MultiValuesCellDelimiter>
+  <UseTopSup>0</UseTopSup>
+  <DoNotStuffString>Do Not Stuff</DoNotStuffString>
+  <MechPartMappingTable> </MechPartMappingTable>
+  <Version>2457</Version>
+  <DSNName>CadenceParts1660</DSNName>
+  <AssistMode>0</AssistMode>
+  <AutoPartTypeRefresh>1</AutoPartTypeRefresh>
+  <PartNumber>0</PartNumber>
+  <PartRefernce>1</PartRefernce>
+  <RefDesAssoc />
+</CFGManager>
