@@ -2,7 +2,11 @@
 
 2026-12-26，SPB 16.6。检索器件时用 CIS 的型号和 Part Number，布板时用通用 PCB Footprint。旧工程先复制备份，按[更名对照](../05_3d_step/rename.csv)更新封装引用。此次没有改动任何已有工程或 PCB 的规则。
 
-## 核对结果
+## 当前版本
+
+见[焊盘修复与 CIS 匹配](Pad-CIS-Update.md)。当前有 1,453 个发布封装，231 条 Verified 和 225 条 Pending。
+
+## 707a8c6 基线核对结果
 
 | 检查 | 结果 |
 |---|---|
@@ -39,10 +43,10 @@
 
 ```powershell
 powershell.exe -NoProfile -NonInteractive -ExecutionPolicy Bypass -File .\05_cis_database\scripts\Test-LibraryHealth.ps1
-powershell.exe -NoProfile -NonInteractive -ExecutionPolicy Bypass -File .\01_rules\Test-CisFootprints.ps1
+powershell.exe -NoProfile -NonInteractive -ExecutionPolicy Bypass -File .\01_rules\Test-CisFootprints.ps1 -Strict
 ```
 
-[27 个加载失败项](../05_cis_database/reports/footprint_load_failures.csv)记录能确认的缺失依赖。失败可能与模板叠层、特定层对或历史库中的焊盘和 Flash 有关。已从源图恢复 105 个 SSM（含上轮 17 个）和 24 个 FSM，并从本机 SPB 16.6 自带符号目录补齐 ab00.fsm、ab85.fsm，仅用于本地库。对外分发前需核对供应商授权。未找到原始资料的热焊盘没有用普通圆形焊盘替代。
+[原 27 项修复记录](../05_cis_database/reports/footprint_repairs_27.csv)记录历史依赖。当前加载失败清单为空。失败可能与模板叠层、特定层对或历史库中的焊盘和 Flash 有关。已从源图恢复 105 个 SSM（含上轮 17 个）和 24 个 FSM，并从本机 SPB 16.6 自带符号目录补齐 ab00.fsm、ab85.fsm，仅用于本地库。对外分发前需核对供应商授权。未找到原始资料的热焊盘没有用普通圆形焊盘替代。
 
 ## 参考依据
 

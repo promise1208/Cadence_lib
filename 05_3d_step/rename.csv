@@ -202,3 +202,5 @@
 "conn_hdr_16p_p254_th","conn_hdr_2x8_p254_th","connector","connector"
 "tfcard","conn_microsd_13p_p110_smd","connector","connector"
 "tps63710","wson12_drr_p050_ep","mechanical","ic/dfn"
+"conn-kf2-5r00-10r00x12r00-tm","conn_kf_2p_p500_th","connector","connector"
+"mech_10p_2p9x2p2","mech_10p_2p9x2p2_2l_th","mechanical","mechanical"

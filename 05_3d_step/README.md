@@ -7,7 +7,7 @@ powershell.exe -NoProfile -NonInteractive -ExecutionPolicy Bypass -File .\01_rul
 powershell.exe -NoProfile -NonInteractive -ExecutionPolicy Bypass -File .\01_rules\Test-StepLibrary.ps1
 ```
 
-`STEPPATH` 包含本目录。项目本地目录仍优先，个人封装库排在 Cadence 示例库之前。同名的旧文件会遮挡库里的新映射。旧板已缓存封装定义，在板副本中刷新符号后检查焊盘和 3D 视图。旧工程的 PCB Footprint 字段若仍在使用旧名，按 [更名表](rename.csv) 更新。该表包含 202 个历史名称和 1 个只调整目录的封装。
+`STEPPATH` 包含本目录。项目本地目录仍优先，个人封装库排在 Cadence 示例库之前。同名的旧文件会遮挡库里的新映射。旧板已缓存封装定义，在板副本中刷新符号后检查焊盘和 3D 视图。旧工程的 PCB Footprint 字段若仍在使用旧名，按 [更名表](rename.csv) 更新。该表包含 204 个历史名称和 1 个只调整目录的封装。
 
 ## 模型与验证
 
@@ -20,11 +20,11 @@ powershell.exe -NoProfile -NonInteractive -ExecutionPolicy Bypass -File .\01_rul
 
 ## 待处理
 
-[未绑定清单](unmatched.csv) 与绑定清单合计覆盖 1,422 个发布封装。NoConfirmedMatch 表示没有可靠匹配，Ambiguous 表示名称或尺寸冲突，RecoveredForReview 表示曾在临时板恢复并检查，原库保留 PSM。MissingSourceOrDependency 表示源图或依赖不完整。MissingMechanicalDrawing 表示缺外壳图纸。
+[未绑定清单](unmatched.csv) 与绑定清单合计覆盖 1,453 个发布封装。NoConfirmedMatch 表示没有可靠匹配，Ambiguous 表示名称或尺寸冲突，RecoveredForReview 表示曾在临时板恢复并检查，原库保留 PSM。MissingSourceOrDependency 表示源图或依赖不完整。MissingMechanicalDrawing 表示缺外壳图纸。
 
-ReviewCenterPad 的 11 个封装需核对中心焊盘或未编号焊盘。例如两份 dfn11_12p7x12p7_p050_ep 的 PAD11 外框达 12.7 mm。请先核实铜层、阻焊与钢网图形。dip8_p254 缺少原热焊盘 flash 符号 T806010X45SP4，须恢复原定义再发布。
+ReviewCenterPad 的 11 个封装需核对中心焊盘或未编号焊盘。例如两份 dfn11_12p7x12p7_p050_ep 的 PAD11 外框达 12.7 mm。请先核实铜层、阻焊与钢网图形。dip8_p254 所缺的热焊盘已重绘并通过加载测试。
 
-最新实载检查和工艺限制见 [CIS 与封装验收说明](../01_rules/CIS-Footprint-Audit.md)。本轮新增 11 份 STEP。
+最新实载检查和工艺限制见 [CIS 与封装验收说明](../01_rules/CIS-Footprint-Audit.md)。本轮基线新增 11 份 STEP。后续修复未改动模型，新增 31 个封装的 Deferred 标记表示暂缓三维绑定。
 
 ## 抽查图
 
