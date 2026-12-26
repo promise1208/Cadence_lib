@@ -2,33 +2,33 @@
 
 本仓库是面向 **Cadence SPB 16.6**（OrCAD Capture CIS 16.6 + Allegro PCB Editor 16.6）的个人受控元器件库与封装库，采用标准化 `01_rules` ~ `06_released` 分层结构、全小写统一命名规范以及可自动化维护的 32 位 Access `.mdb` / `.dbc` / ODBC CIS 数据库。
 
-[CIS 与封装验收说明](01_rules/CIS-Footprint-Audit.md) · [逐件核对表](05_cis_database/reports/cis_audit.csv) · [27 项修复记录](05_cis_database/reports/footprint_repairs_27.csv) · [295 项检索结果](05_cis_database/reports/cis_lookup_295.csv)
+[活动 CIS 与停用记录](01_rules/CIS-Active.md) · [源图恢复和 43 项核对](01_rules/CIS-43.md) · [上轮符号与封装变动](01_rules/CIS-225.md) · [CIS 与封装验收说明](01_rules/CIS-Footprint-Audit.md) · [逐件核对表](05_cis_database/reports/cis_audit.csv) · [27 项修复记录](05_cis_database/reports/footprint_repairs_27.csv) · [295 项检索结果](05_cis_database/reports/cis_lookup_295.csv)
 
 ## 当前资产概览
 
 | 资产类型 | 数量 | 说明 |
 |---|---:|---|
-| 焊盘（`.pad`） | **2,540** | `mechanical` (99) / `smd` (901) / `through_hole` (1,438) / `via` (102)，全部 `<= 16.6` |
+| 焊盘（`.pad`） | **2,572** | `mechanical` (99) / `smd` (929) / `through_hole` (1,442) / `via` (102)，全部 `<= 16.6` |
 | [3D 模型](05_3d_step/README.md) | **180** | 301 个封装已绑定 STEP，见 [映射清单](05_3d_step/mapping.csv) 和 [更名对照](05_3d_step/rename.csv) |
-| PCB 封装（`.psm`） | **1,453** | 按 12 大类归档，全部通过隔离实载检查，全部 `<= 16.6` |
+| PCB 封装（`.psm`） | **1,490** | 按 12 大类归档，均有同目录同名 DRA，全部通过隔离实载检查，全部 `<= 16.6` |
 | 原理图库（`.olb`） | **30** | 小写规范化命名，工作区与 `06_released/olb` 1:1 一致 |
-| CIS 数据库记录 | **456** | 11 张表（`Verified=231`, `Pending=225`），无悬空封装引用、无重复项 |
+| CIS 数据库记录 | **275** | 11 张表（`Verified=275`, `Pending=0`），无悬空封装引用、无重复项 |
 
 ### CIS 11 张表分布
 
 | 表名 | 总数 | Verified | Pending |
 |---|---:|---:|---:|
-| `resistor` | 10 | 7 | 3 |
-| `capacitor` | 7 | 6 | 1 |
-| `inductor` | 9 | 4 | 5 |
-| `diode` | 22 | 16 | 6 |
-| `transistor` | 15 | 6 | 9 |
-| `ic` | 289 | 161 | 128 |
-| `connector` | 72 | 23 | 49 |
-| `crystal_oscillator` | 11 | 4 | 7 |
-| `switch` | 9 | 1 | 8 |
-| `module` | 10 | 3 | 7 |
-| `mechanical` | 2 | 0 | 2 |
+| `resistor` | 7 | 7 | 0 |
+| `capacitor` | 6 | 6 | 0 |
+| `inductor` | 5 | 5 | 0 |
+| `diode` | 19 | 19 | 0 |
+| `transistor` | 9 | 9 | 0 |
+| `ic` | 188 | 188 | 0 |
+| `connector` | 31 | 31 | 0 |
+| `crystal_oscillator` | 3 | 3 | 0 |
+| `switch` | 2 | 2 | 0 |
+| `module` | 4 | 4 | 0 |
+| `mechanical` | 1 | 1 | 0 |
 
 ## 目录结构
 
@@ -45,16 +45,16 @@ Cadence_lib/
 │   └── via/
 ├── 03_footprint/                     # .dra / .psm 封装分类工作库
 │   ├── capacitor/                    # 92 .psm
-│   ├── connector/                    # 497 .psm
+│   ├── connector/                    # 508 .psm
 │   ├── crystal_oscillator/           # 38 .psm
-│   ├── diode/                        # 34 .psm
+│   ├── diode/                        # 37 .psm
 │   ├── fuse/                         # 1 .psm
 │   ├── ic/                           # bga/dfn/dip/lga/other/qfn/qfp/soic/sop/sot
 │   ├── inductor/                     # 27 .psm
-│   ├── mechanical/                   # 133 .psm
-│   ├── module/                       # 47 .psm
+│   ├── mechanical/                   # 134 .psm
+│   ├── module/                       # 50 .psm
 │   ├── resistor/                     # 20 .psm
-│   ├── switch/                       # 17 .psm
+│   ├── switch/                       # 19 .psm
 │   └── transistor/                   # 2 .psm
 ├── 04_capture_symbol/                # .olb 原理图符号工作库（30 个）
 ├── 05_3d_step/                       # STEP、映射、更名及待核清单
@@ -73,8 +73,8 @@ Cadence_lib/
 │       ├── enumerate_olb.tcl
 │       └── New-FootprintTemplate.il
 ├── 06_released/                      # 扁平发布副本（供 Cadence 运行时加载）
-│   ├── pad/                          # 2,540 .pad
-│   ├── psm/                          # 1,453 .psm
+│   ├── pad/                          # 2,572 .pad
+│   ├── psm/                          # 1,490 .psm
 │   └── olb/                          # 30 .olb
 ├── .agents/skills/
 │   └── cadence-166-cis-library/      # Agent 维护与手册建库 Skill

@@ -20,11 +20,11 @@ powershell.exe -NoProfile -NonInteractive -ExecutionPolicy Bypass -File .\01_rul
 
 ## 待处理
 
-[未绑定清单](unmatched.csv) 与绑定清单合计覆盖 1,453 个发布封装。NoConfirmedMatch 表示没有可靠匹配，Ambiguous 表示名称或尺寸冲突，RecoveredForReview 表示曾在临时板恢复并检查，原库保留 PSM。MissingSourceOrDependency 表示源图或依赖不完整。MissingMechanicalDrawing 表示缺外壳图纸。
+[未绑定清单](unmatched.csv) 与绑定清单合计覆盖 1,490 个发布封装。Deferred 表示累计 68 个封装暂缓绑定。NoConfirmedMatch 表示没有可靠匹配，Ambiguous 表示名称或尺寸冲突，SourceRecovered 表示已从临时板恢复源图，尚未绑定新模型，详见[复编记录](../05_cis_database/reports/recovered_dra_77.csv)。MissingMechanicalDrawing 表示缺外壳图纸。
 
 ReviewCenterPad 的 11 个封装需核对中心焊盘或未编号焊盘。例如两份 dfn11_12p7x12p7_p050_ep 的 PAD11 外框达 12.7 mm。请先核实铜层、阻焊与钢网图形。dip8_p254 所缺的热焊盘已重绘并通过加载测试。
 
-最新实载检查和工艺限制见 [CIS 与封装验收说明](../01_rules/CIS-Footprint-Audit.md)。本轮基线新增 11 份 STEP。后续修复未改动模型，新增 31 个封装的 Deferred 标记表示暂缓三维绑定。
+最新实载检查和工艺限制见 [CIS 与封装验收说明](../01_rules/CIS-Footprint-Audit.md)。本轮基线新增 11 份 STEP。后续修复未改动模型，本次新增 15 个封装，均暂缓三维绑定。
 
 ## 抽查图
 
