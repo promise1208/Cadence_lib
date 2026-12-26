@@ -1,11 +1,14 @@
 ---
 name: cadence-166-cis-library
-description: Maintain the personal Cadence SPB 16.6 OrCAD Capture CIS and Allegro PCB library (build native 16.6 padstacks, footprints, schematic symbols from PDF datasheets, rename/recompile via Allegro SKILL, sync 06_released and 32-bit Access MDB/DBC/ODBC, and run full health checks).
+description: Maintain the personal Cadence SPB 16.6 OrCAD Capture CIS and Allegro PCB library (build native 16.6 padstacks, footprints, schematic symbols from PDF datasheets, import and align STEP 3D models from KiCad or EasyEDA / 嘉立创, rename and recompile via Allegro SKILL, sync 06_released and 32-bit Access MDB/DBC/ODBC, and run full health checks).
 ---
 
 # Cadence 16.6 CIS Library Maintenance Skill
 
-使用本 Skill 维护 `Cadence_lib` 仓库（面向本机 **Cadence SPB 16.6**）。任何变更前请遵守仓库根目录 [AGENTS.md](../../../AGENTS.md) 的强约束红线。
+适用于 [Cadence_lib](https://github.com/promise1208/Cadence_lib) 的 OrCAD Capture CIS 和 Allegro 16.6 库。先确认目标库根目录，读取其中的 `AGENTS.md`。下文的 `01_rules`、`05_cis_database`、`06_released` 等路径均相对目标库。安装在工具箱或全局技能目录时也使用目标库中的规则和脚本。
+
+- 只补 3D 时直接阅读[STEP 导入与对位](references/step.md)，不改 MDB 或新增器件。新建封装时也检查现有模型和缺失清单，按用户要求决定是否绑定。
+- 路径表是已验证的 Windows 实例。迁移到其他电脑时先核对 SPB、数据目录和 DSN。技能自身的脚本以 `SKILL.md` 所在目录为起点。
 
 ## 一、环境与关键路径
 
@@ -42,7 +45,7 @@ description: Maintain the personal Cadence SPB 16.6 OrCAD Capture CIS and Allegr
 - 验证：`dbstat.exe <pad>` 确认 `<= 16.6`。
 
 ### Step 3：建立并编译原生 16.6 PCB 封装（`.dra` + `.psm`）
-- 复制并参数化修改模板 [New-FootprintTemplate.il](../../../05_cis_database/tools/New-FootprintTemplate.il)：
+- 复制并参数化修改模板 `05_cis_database/tools/New-FootprintTemplate.il`：
   - 使用 `axlDBCreatePin` 按手册坐标放置全部引脚（确保 Pin Number 与 Pinout 100% 一致）；
   - 在 `PACKAGE GEOMETRY/SILKSCREEN_TOP` 绘制丝印框（**不压焊盘**）和 Pin 1 圆点/倒角；
   - 在 `PACKAGE GEOMETRY/ASSEMBLY_TOP` 绘制装配框；
@@ -52,7 +55,7 @@ description: Maintain the personal Cadence SPB 16.6 OrCAD Capture CIS and Allegr
 - **Allegro 16.6 坑点**：
   - `axlOpenDesign` 不支持 `?noShow t`；
   - `axlCompileSymbol` 必须显式传 `?type "package"`；
-  - 工作目录放到临时目录（如 `C:\Users\chr18\AppData\Local\Temp\dsh\`），防止 `.log`/`.jrl` 污染库目录。
+  - 工作目录放到临时目录（如 `%LOCALAPPDATA%\Temp\dsh\`），防止 `.log`/`.jrl` 污染库目录。
 - 验收：
   1. `dbstat.exe` 确认 `.dra` / `.psm` 均 `<= 16.6`；
   2. `dbdoctor.exe -check_only <psm>` 确认 `0 warnings, 0 errors detected`；
@@ -82,6 +85,10 @@ description: Maintain the personal Cadence SPB 16.6 OrCAD Capture CIS and Allegr
    powershell -NoProfile -ExecutionPolicy Bypass -File ".\05_cis_database\scripts\Test-LibraryHealth.ps1"
    ```
 
+### Step 6　同步 3D 清单并复测
+
+对照 [STEP 导入与对位](references/step.md) 更新已绑定和未绑定清单。保留每个封装的唯一分类。核对 PSM 副本、受影响的 CIS 报表、三维模型来源和校验值。在目标库根目录运行 `01_rules/Test-CisFootprints.ps1 -Strict` 及 `05_cis_database/scripts/Test-LibraryHealth.ps1`，检查装载数、断链、STEP 回读和活动封装层检查结果。
+
 ## 三、批量重命名封装标准流程
 1. 用 `extracta.exe`（免 License）提取封装真实引脚数、间距、尺寸、安装方式与焊盘形状（注意 `J!` 行单位字段索引为 8，0-based：`mils` × `0.0254`、`inches` × `25.4`、`microns` × `0.001`）。
 2. 按 `AGENTS.md` 命名规则生成包含 `OldName,StandardName,Category,RenameStatus,HasDra,PinCount,MountType,MinPitch_mm,DraPath,PsmPath` 的 CSV。
@@ -93,6 +100,6 @@ description: Maintain the personal Cadence SPB 16.6 OrCAD Capture CIS and Allegr
 
 ## 四、常见排障速查
 - **`allegro.exe` 报 `No licenses available`**：加上 `-product Allegro_PCB_Design_GXL` 参数重试。
-- **`New-CisDatabase.ps1` 报文件被占用**：关闭 `Capture.exe`（删除锁的前提是进程已退出，确认 `cadence_parts.ldb` 消失）。
+- **`New-CisDatabase.ps1` 报文件被占用**：关闭 `Capture.exe`，确认没有其他程序在使用库，等待 `cadence_parts.ldb` 消失。
 - **ODBC 查询报 `IM002`**：确认使用 32 位 PowerShell（`SysWOW64\WindowsPowerShell\v1.0\powershell.exe`）且未在受限沙箱中运行。
-- **需要回滚误删文件**：本仓库所有清理脚本均使用 Windows 回收站，或通过 `git checkout -- <path>` 恢复。
+- **需要回滚误删文件**：按目标库规则使用 Windows 回收站。需要从 Git 恢复时先将指定版本提取到隔离目录比对，保护未提交改动。
