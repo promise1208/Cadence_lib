@@ -52,7 +52,8 @@ if ($DryRun -and -not $Execute) {
 $cadenceBin = 'D:\Cadence\SPB_16.6\tools\pcb\bin'
 $allegroExe = Join-Path $cadenceBin 'allegro.exe'
 $dbstatExe  = Join-Path $cadenceBin 'dbstat.exe'
-$tmpDir = Join-Path ([IO.Path]::GetTempPath()) ('cadence_rename_' + [guid]::NewGuid().ToString('N'))
+$tempParent = Join-Path $env:LOCALAPPDATA 'Temp\dsh'
+$tmpDir = Join-Path $tempParent ('cadence_rename_' + [guid]::NewGuid().ToString('N'))
 $null = New-Item -ItemType Directory -Path $tmpDir -Force
 
 try {
@@ -89,7 +90,8 @@ try {
         $draDir = Split-Path -Parent $t.DraPath
         $newDra = Join-Path $draDir "$($t.StandardName).dra"
         $newPsm = Join-Path $draDir "$($t.StandardName).psm"
-        if (Test-Path -LiteralPath $newDra) {
+        if ((Test-Path -LiteralPath $newDra) -or (Test-Path -LiteralPath $newPsm) -or
+            (Test-Path -LiteralPath (Join-Path $relPsmDir "$($t.StandardName).psm"))) {
             Write-Host "  SKIP (destination already exists): $newDra"
             continue
         }
@@ -194,6 +196,12 @@ try {
 }
 finally {
     if (Test-Path -LiteralPath $tmpDir) {
-        Remove-Item -LiteralPath $tmpDir -Recurse -Force -ErrorAction SilentlyContinue
+        $resolved = (Resolve-Path -LiteralPath $tmpDir).Path
+        if ((Split-Path $resolved -Parent) -ne $tempParent -or
+            (Split-Path $resolved -Leaf) -notmatch '^cadence_rename_[0-9a-f]{32}$') {
+            throw 'Unexpected cleanup path'
+        }
+        Add-Type -AssemblyName Microsoft.VisualBasic
+        [Microsoft.VisualBasic.FileIO.FileSystem]::DeleteDirectory($resolved, 'OnlyErrorDialogs', 'SendToRecycleBin')
     }
 }

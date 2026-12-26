@@ -1,4 +1,4 @@
-﻿[CmdletBinding()]
+[CmdletBinding()]
 param(
     [string]$CadenceRoot = 'D:\Cadence\SPB_16.6',
     [string]$ReportPath,
@@ -27,7 +27,62 @@ try {
     $padPath = (Join-Path $root '06_released/pad').Replace('\','/')
     $stepPath = (Join-Path $root '05_3d_step').Replace('\','/')
     if ($root -match '[^a-zA-Z0-9_:/\\.-]') { throw 'Allegro batch mode requires a plain ASCII library path without spaces.' }
+    $activeNames = @($parts | Where-Object Status -eq Verified |
+        Select-Object -ExpandProperty 'Allegro PCB Footprint' -Unique)
+    if ($Strict -and ($activeNames | Where-Object { $_ -notin $packages.BaseName })) {
+        throw 'Unknown active footprint'
+    }
+    $checks = if ($Strict) {
+        ($activeNames | ForEach-Object { '"' + $_ + '"' }) -join "`n"
+    }
     $skill = @"
+; Inspect top-side SMD apertures in both the padstack and the package.
+; A package can contain multiple stencil windows over an exposed pad.
+procedure(cisArea(bb)
+  bb && xCoord(cadr(bb))>xCoord(car(bb)) && yCoord(cadr(bb))>yCoord(car(bb))
+)
+procedure(cisHasPad(pin layerName)
+  exists(z pin->pads z->layer==layerName && z->type=="REGULAR" && cisArea(z->bBox))
+)
+procedure(cisWindow(shapes layerName bb)
+  exists(sh shapes
+    sh->layer==layerName && cisArea(sh->bBox) &&
+    xCoord(car(sh->bBox))<xCoord(cadr(bb)) && xCoord(cadr(sh->bBox))>xCoord(car(bb)) &&
+    yCoord(car(sh->bBox))<yCoord(cadr(bb)) && yCoord(cadr(sh->bBox))>yCoord(car(bb))
+  )
+)
+procedure(cisLayerCheck(out name sym)
+  let((shapes texts cu)
+    shapes=setof(c sym->children c->objType=="shape")
+    texts=setof(c sym->children c->objType=="text")
+    fprintf(out "CHECK %s\n" name)
+    unless(exists(sh shapes sh->layer=="PACKAGE GEOMETRY/PLACE_BOUND_TOP")
+      fprintf(out "BOUND %s\n" name))
+    foreach(layerName list("REF DES/ASSEMBLY_TOP" "REF DES/SILKSCREEN_TOP")
+      unless(exists(tx texts tx->layer==layerName)
+        fprintf(out "LABEL %s %s\n" name layerName)))
+    foreach(pin sym->pins
+      when(pin->number && pin->number!="" && !pin->isThrough
+        ; Use actual board coordinates for offset or rotated custom pads.
+        cu=axlPolyFromDB(pin ?layer "ETCH/TOP")
+        when(!cu && cisHasPad(pin "ETCH/TOP")
+          fprintf(out "NO_POLYGON %s %s\n" name pin->number))
+        when(cu
+          foreach(layerName list("SOLDERMASK_TOP" "PASTEMASK_TOP")
+            unless(cisHasPad(pin strcat("PIN/" layerName)) ||
+                   exists(poly cu cisWindow(shapes strcat("PACKAGE GEOMETRY/" layerName) poly->bBox))
+              fprintf(out "WINDOW %s %s %s\n" name pin->number layerName)
+            )
+          )
+        )
+      )
+    )
+  )
+)
+activeList=list(
+$checks
+)
+layerOut=outfile("layers.txt")
 unless(axlOpenDesign(?design "src.brd" ?mode "wf") error("Cannot open template"))
 axlDBChangeDesignUnits("mils" 3)
 unless(axlSetVariable("psmpath" "$psmPath") error("PSMPATH"))
@@ -40,6 +95,7 @@ $($names -join "`n")
 )
  s=axlLoadSymbol("PACKAGE" n)
  if(s then
+  when(member(n activeList) cisLayerCheck(layerOut n s))
   fprintf(f "%s OK" n)
   foreach(x s->pins fprintf(f " %s" x->number))
   fprintf(f "\n")
@@ -48,6 +104,7 @@ $($names -join "`n")
 )
 close(f)
 close(step)
+close(layerOut)
 axlSaveDesign(?design "checked.brd" ?noConfirm t)
 "@
     Set-Content load.il $skill -Encoding ASCII
@@ -77,6 +134,16 @@ axlSaveDesign(?design "checked.brd" ?noConfirm t)
     $unexpected = @($failed | Where-Object { $_.Footprint -notin $known })
     if ($unexpected.Count) { throw ("New failures: " + ($unexpected.Footprint -join ', ')) }
     if ($Strict -and $failed.Count) { throw "Strict audit found $($failed.Count) unloaded packages." }
+    if ($Strict) {
+        $layers = @(Get-Content -LiteralPath layers.txt)
+        $checked = @($layers | Where-Object { $_ -like 'CHECK *' } | ForEach-Object { $_.Substring(6) })
+        if ($checked.Count -ne $activeNames.Count -or (Compare-Object $activeNames $checked)) {
+            throw 'Incomplete layer audit'
+        }
+        $issues = @($layers | Where-Object { $_ -notlike 'CHECK *' })
+        Write-Output "LayerChecks=$($checked.Count) Issues=$($issues.Count)"
+        if ($issues.Count) { throw (($issues | Select-Object -First 12) -join ', ') }
+    }
     if ($failed.Count) { Write-Warning ("Unloaded packages: " + ($failed.Footprint -join ', ')) }
 }
 finally {
