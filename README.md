@@ -2,30 +2,33 @@
 
 本仓库是面向 **Cadence SPB 16.6**（OrCAD Capture CIS 16.6 + Allegro PCB Editor 16.6）的个人受控元器件库与封装库，采用标准化 `01_rules` ~ `06_released` 分层结构、全小写统一命名规范以及可自动化维护的 32 位 Access `.mdb` / `.dbc` / ODBC CIS 数据库。
 
+[CIS 与封装验收说明](01_rules/CIS-Footprint-Audit.md) · [逐件核对表](05_cis_database/reports/cis_audit.csv) · [加载失败清单](05_cis_database/reports/footprint_load_failures.csv)
+
 ## 当前资产概览
 
 | 资产类型 | 数量 | 说明 |
 |---|---:|---|
-| 焊盘（`.pad`） | **2,316** | `mechanical` (91) / `smd` (808) / `through_hole` (1,317) / `via` (100)，全部 `<= 16.6` |
-| PCB 封装（`.psm`） | **1,410** | 按 11 大类（`ic` 下含 10 个二级分类）归类并统一命名，全部 `<= 16.6` |
+| 焊盘（`.pad`） | **2,482** | `mechanical` (96) / `smd` (865) / `through_hole` (1,420) / `via` (101)，全部 `<= 16.6` |
+| [3D 模型](05_3d_step/README.md) | **180** | 301 个封装已绑定 STEP，见 [映射清单](05_3d_step/mapping.csv) 和 [更名对照](05_3d_step/rename.csv) |
+| PCB 封装（`.psm`） | **1,422** | 按 12 大类归档，1,395 个通过实载检查，全部 `<= 16.6` |
 | 原理图库（`.olb`） | **30** | 小写规范化命名，工作区与 `06_released/olb` 1:1 一致 |
-| CIS 数据库记录 | **456** | 11 张表（`Verified=70`, `Pending=386`），无悬空封装引用、无重复项 |
+| CIS 数据库记录 | **456** | 11 张表（`Verified=161`, `Pending=295`），无悬空封装引用、无重复项 |
 
 ### CIS 11 张表分布
 
 | 表名 | 总数 | Verified | Pending |
 |---|---:|---:|---:|
-| `resistor` | 10 | 5 | 5 |
+| `resistor` | 10 | 7 | 3 |
 | `capacitor` | 7 | 6 | 1 |
-| `inductor` | 9 | 1 | 8 |
-| `diode` | 22 | 0 | 22 |
-| `transistor` | 15 | 0 | 15 |
-| `ic` | 289 | 38 | 251 |
+| `inductor` | 9 | 2 | 7 |
+| `diode` | 22 | 9 | 13 |
+| `transistor` | 15 | 4 | 11 |
+| `ic` | 289 | 111 | 178 |
 | `connector` | 72 | 15 | 57 |
-| `crystal_oscillator` | 11 | 1 | 10 |
+| `crystal_oscillator` | 11 | 4 | 7 |
 | `switch` | 9 | 1 | 8 |
 | `module` | 10 | 2 | 8 |
-| `mechanical` | 2 | 1 | 1 |
+| `mechanical` | 2 | 0 | 2 |
 
 ## 目录结构
 
@@ -41,18 +44,20 @@ Cadence_lib/
 │   ├── through_hole/
 │   └── via/
 ├── 03_footprint/                     # .dra / .psm 封装分类工作库
-│   ├── capacitor/                    # 95 .psm
-│   ├── connector/                    # 478 .psm
-│   ├── crystal_oscillator/           # 35 .psm
+│   ├── capacitor/                    # 92 .psm
+│   ├── connector/                    # 487 .psm
+│   ├── crystal_oscillator/           # 38 .psm
 │   ├── diode/                        # 26 .psm
-│   ├── ic/                           # bga/dfn/dip/lga/other(40)/qfn/qfp/soic/sop/sot
-│   ├── inductor/                     # 24 .psm
-│   ├── mechanical/                   # 137 .psm
-│   ├── module/                       # 45 .psm
-│   ├── resistor/                     # 17 .psm
-│   ├── switch/                       # 16 .psm
+│   ├── fuse/                         # 1 .psm
+│   ├── ic/                           # bga/dfn/dip/lga/other/qfn/qfp/soic/sop/sot
+│   ├── inductor/                     # 25 .psm
+│   ├── mechanical/                   # 133 .psm
+│   ├── module/                       # 46 .psm
+│   ├── resistor/                     # 20 .psm
+│   ├── switch/                       # 17 .psm
 │   └── transistor/                   # 2 .psm
 ├── 04_capture_symbol/                # .olb 原理图符号工作库（30 个）
+├── 05_3d_step/                       # STEP、映射、更名及待核清单
 ├── 05_cis_database/                  # CIS 数据库、脚本、工具模板、报告
 │   ├── config/library-config.psd1
 │   ├── generated/                    # cadence_parts.mdb / .dbc / cis_parts.csv
@@ -68,8 +73,8 @@ Cadence_lib/
 │       ├── enumerate_olb.tcl
 │       └── New-FootprintTemplate.il
 ├── 06_released/                      # 扁平发布副本（供 Cadence 运行时加载）
-│   ├── pad/                          # 2,316 .pad
-│   ├── psm/                          # 1,410 .psm
+│   ├── pad/                          # 2,482 .pad
+│   ├── psm/                          # 1,422 .psm
 │   └── olb/                          # 30 .olb
 ├── .agents/skills/
 │   └── cadence-166-cis-library/      # Agent 维护与手册建库 Skill
@@ -83,7 +88,7 @@ Cadence_lib/
 假设将本仓库克隆到 `D:\chr18\Documents\cadence\lib`（如路径不同，请替换参数）：
 
 ```powershell
-# 1. 更新 Allegro PCB Editor 16.6 的 PADPATH / PSMPATH（自动备份原 env）
+# 1. 更新 Allegro PCB Editor 16.6 的 PADPATH / PSMPATH / STEPPATH（自动备份原 env）
 powershell -NoProfile -ExecutionPolicy Bypass -File ".\01_rules\Update-CadenceLibraryPath.ps1" `
   -LibraryRoot "$PWD" -EnvFile "D:\Cadence\SPB_Data\pcbenv\env"
 

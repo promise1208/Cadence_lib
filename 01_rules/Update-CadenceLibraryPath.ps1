@@ -97,7 +97,12 @@ function Update-EnvPathLine {
   }
 
   $seen = @{}
-  $allTokens = foreach ($token in ($defaultTokens + $preservedTokens + $LibraryDirs)) {
+  # Search project symbols before Cadence examples with the same package name.
+  $orderedPaths = $defaultTokens + $preservedTokens + $LibraryDirs
+  if ($Name -eq "psmpath") {
+    $orderedPaths = $defaultTokens[0..3] + @($preservedTokens) + $LibraryDirs + $defaultTokens[4]
+  }
+  $allTokens = foreach ($token in $orderedPaths) {
     if ([string]::IsNullOrWhiteSpace($token)) {
       continue
     }
@@ -160,9 +165,15 @@ $psmDirs = @(Get-LibraryDirs -Root $LibraryRoot -SubDir "03_footprint" -Filter "
 $lines = @(Update-EnvPathLine -Lines $lines -Name "padpath" -LibraryDirs $padDirs -LibraryRootPath $LibraryRootCadencePath)
 $lines = @(Update-EnvPathLine -Lines $lines -Name "psmpath" -LibraryDirs $psmDirs -LibraryRootPath $LibraryRootCadencePath)
 
+$stepDirs = @(Get-LibraryDirs -Root $LibraryRoot -SubDir "05_3d_step" -Filter "*.stp")
+if ($stepDirs.Count -gt 0) {
+  $lines = @(Update-EnvPathLine -Lines $lines -Name "steppath" -LibraryDirs $stepDirs -LibraryRootPath $LibraryRootCadencePath)
+}
+
 Set-Content -LiteralPath $EnvFile -Value $lines -Encoding ASCII
 
 Write-Host "Updated Cadence library paths:"
 Write-Host "  EnvFile : $EnvFile"
 Write-Host "  PADPATH : $($padDirs.Count) library directories"
 Write-Host "  PSMPATH : $($psmDirs.Count) library directories"
+Write-Host "  STEPPATH: $($stepDirs.Count) library directories"

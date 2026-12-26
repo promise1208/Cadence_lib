@@ -321,7 +321,7 @@ function New-CisMdbInternal {
 
     try {
         $catalog = New-Object -ComObject ADOX.Catalog
-        $catalog.Create(
+        $null = $catalog.Create(
             'Provider=Microsoft.Jet.OLEDB.4.0;Data Source=' + $nextPath +
             ';Jet OLEDB:Engine Type=5;'
         )

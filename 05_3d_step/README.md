@@ -1,0 +1,33 @@
+# Allegro 16.6 三维封装库
+
+首次使用或移动库目录后，在仓库根目录运行以下命令，再重启 PCB Editor。
+
+```powershell
+powershell.exe -NoProfile -NonInteractive -ExecutionPolicy Bypass -File .\01_rules\Update-CadenceLibraryPath.ps1
+powershell.exe -NoProfile -NonInteractive -ExecutionPolicy Bypass -File .\01_rules\Test-StepLibrary.ps1
+```
+
+`STEPPATH` 包含本目录。项目本地目录仍优先，个人封装库排在 Cadence 示例库之前。同名的旧文件会遮挡库里的新映射。旧板已缓存封装定义，在板副本中刷新符号后检查焊盘和 3D 视图。旧工程的 PCB Footprint 字段若仍在使用旧名，按 [更名表](rename.csv) 更新。该表包含 202 个历史名称和 1 个只调整目录的封装。
+
+## 模型与验证
+
+[绑定清单](mapping.csv) 记录源模型、旧名、变换、实体边界、SHA256 和引脚数。变换依次为单位 MM、XYZ 平移和 XYZ 旋转角度。边界为原始 STEP 在变换前的毫米坐标。MaxPadCenterDelta_mm 为与参考焊盘中心进行匹配时的偏差指标，留空表示未计算。这个指标不能作为焊盘公差。RecoveredSource 标记经临时板从发布 PSM 恢复的源图。恢复时去掉了与已有引脚同名焊盘、同位置的重复 0 号引脚，保留正常引脚编号。
+
+- 72 个封装使用 30 份 EasyEDA 模型。Model 列开头是嘉立创料号，同一模型按文件内容去重。获取途径为 EasyEDA 器件数据和 easyeda2kicad 的 STEP 下载接口。保留原始文件，未确认再次公开分发的许可。
+- 229 个封装使用本机 KiCad 10.0 官方库的 150 份模型。Model 列为原始相对路径。保留 STEP 内的作者、版权和许可声明，详见 [KiCad 库许可](https://www.kicad.org/libraries/license/)。
+- 2026-12-26 的检查覆盖 Open CASCADE 实体读取、Allegro 16.6 编译、重新加载、引脚数及两个 STEP 属性回读。测试脚本默认检查文件、哈希、清单覆盖及二进制中的映射字符串。可选参数 Readback 接收 Allegro 导出的每行 `封装名 引脚数 "文件名" "变换"` 文本。
+- 模型是封装级参考。通用阻容感高度、引脚标记、散热焊盘、外壳公差及连接器开口位置须以实际采购料图纸为准。未逐件做 3D Viewer 目视验收或整板干涉检查。
+
+## 待处理
+
+[未绑定清单](unmatched.csv) 与绑定清单合计覆盖 1,422 个发布封装。NoConfirmedMatch 表示没有可靠匹配，Ambiguous 表示名称或尺寸冲突，RecoveredForReview 表示曾在临时板恢复并检查，原库保留 PSM。MissingSourceOrDependency 表示源图或依赖不完整。MissingMechanicalDrawing 表示缺外壳图纸。
+
+ReviewCenterPad 的 11 个封装需核对中心焊盘或未编号焊盘。例如两份 dfn11_12p7x12p7_p050_ep 的 PAD11 外框达 12.7 mm。请先核实铜层、阻焊与钢网图形。dip8_p254 缺少原热焊盘 flash 符号 T806010X45SP4，须恢复原定义再发布。
+
+最新实载检查和工艺限制见 [CIS 与封装验收说明](../01_rules/CIS-Footprint-Audit.md)。本轮新增 11 份 STEP。
+
+## 抽查图
+
+下图按清单变换投影 STEP 实体，并叠加 Allegro 引脚的包围框。金色区域包含引脚外框，不能用来量测实际铜箔。图中灰蓝色为统一渲染材质。
+
+![六种封装三维对位抽查](preview.png)
