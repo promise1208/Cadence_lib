@@ -46,7 +46,7 @@ conn_114404_12p_th,1,True,lc_c780572.stp,14,-3.7,12.15,0.0
 conn_20454_20p_p050_smd,1,True,layout_20454_20_contact.stp,25,0.0,0.1,0.0
 conn_30p_p050_smd,1,True,dw_axk5s30347yg.stp,32,0.0,6.05,0.0
 conn_3p_p500_th,1,False,lc_c5188441.stp,10,-3.5,10.1,0.0
-conn_4p_p180_mixed_v4,1,True,proxy_ts1185_h2.stp,7,-0.4,2.0,0.0
+conn_4p_p180_mixed_v4,1,True,best_ts1185e_2h.stp,7,-0.5,2.0,0.0
 conn_4p_p520_smd,1,True,lc_c136497.stp,7,0.0,6.0,0.0
 conn_6p_p127_smd,1,True,layout_jp6_127.stp,7,0.0,0.1,0.0
 conn_6p_p190_smd,1,True,layout_ee0504s.stp,7,0.0,0.25,0.0
@@ -75,8 +75,8 @@ conn_idc_2x13_p254_ra_th,1,False,ki_idc_header_2x13_p_8cea90a.stp,1,-3.0,9.095,0
 conn_idc_2x13_p254_v_th,1,False,ki_idc_header_2x13_p_e0db5c2.stp,1,-3.0,9.1,0.0
 conn_idc_2x20_p254_d100_th,1,False,ki_idc_header_2x20_p_b4c4f2a.stp,1,-3.0,9.1,0.0
 conn_idc_2x7_p254_d100_th,1,False,ki_idc_header_2x07_p_9bb9217.stp,1,-3.0,9.1,0.0
-conn_jph_3p_p125_smd,1,True,layout_jph3_125_contact.stp,6,0.0,0.1,3e-06
-conn_microsd_13p_p110_smd,1,True,lc_c91145.stp,1,-0.59984,1.95016,3e-06
+conn_jph_3p_p125_smd,1,True,layout_jph3_125_contact.stp,6,0.0,0.1,0.0
+conn_microsd_13p_p110_smd,1,True,lc_c91145.stp,1,-0.599837,1.950163,0.0
 conn_ph20_wt_2p_p200_smd,1,True,lc_c3029440.stp,1,0.0,5.61,0.0
 conn_ph20_wt_3p_p200_smd,1,True,lc_c3029441.stp,19,-0.0,5.53,0.0
 conn_ph20_wt_4p_p200_smd,1,True,lc_c3029442.stp,14,0.0,5.6,0.0
@@ -85,10 +85,11 @@ conn_ph20_wt_6p_p200_smd,1,True,lc_c3029444.stp,3,-0.0,5.61,0.0
 conn_ph20_wt_7p_p200_smd,1,True,lc_c3029445.stp,1,-0.0,5.53,0.0
 conn_rj45_13f64_14p_th,1,True,lc_c123170.stp,4,-3.3,14.83405,5e-06
 conn_sgdbm_80p_p050_h10_mixed,0,True,lc_c41421117.stp,161,-0.6,2.9,0.0
-conn_sim_83p_p100_smd,1,True,sim5320_outline_v107.stp,82,0.0,2.9,0.0
+conn_sim_80p_p100_smd,1,True,sim5320_outline_v107.stp,82,0.0,2.9,0.0
+conn_sim_83p_p100_smd,0,True,sim5320_outline_v107.stp,82,0.0,2.9,0.0
 conn_sma_5p_th,1,True,layout_sma_th_5p.stp,6,-2.8,9.55,0.0
 conn_usb_13p_p187_th,1,True,lc_c3294485.stp,1,-3.05821,14.4,1e-06
-conn_usb_16p_p065_smd,1,True,ref_usb3_micro_b_16p.stp,20,0.0,2.87,4e-06
+conn_usb_16p_p065_smd,1,True,ref_usb3_micro_b_16p.stp,20,0.0,2.87,0.0
 d0402_bi,1,True,lc_c6203728.stp,18,-0.0,0.351,0.0
 d_1p6x0p8_smd,0,False,ki_d_0603_1608metric_b6c3db4.stp,1,-0.0,0.66,0.0
 d_2p1x1p3_smd,0,False,ki_d_0805_2012metric_e57b6b5.stp,1,-0.0,0.8,0.0
@@ -465,3 +466,6 @@ xtal_4p_7p4x6,0,True,ki_oscillator_smd_abr_719d103.stp,1,0.0,1.84,0.0
 xtal_5032_4p,1,False,ki_crystal_smd_abracon_6ef4449.stp,1,0.0,1.1,0.0
 xtal_6p_4p2x4p6,0,True,lc_c17477721.stp,1,0.0,0.752,0.0
 zcz324,1,True,ki_bga_324_15_0x15_0mm__c1b6324.stp,1,0.0,1.4145,0.0
+conn_xunpu_mx125_3pwb,0,True,lc_c3029360.stp,3,-0.0,3.7,0.0
+conn_shouhan_125_8p_wt,0,True,lc_c2681529.stp,14,-0.0,3.6,0.0
+sw_xkb_ts1185ec_c_d_b,0,True,lc_c318893.stp,1,-0.0,2.01,0.0

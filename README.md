@@ -4,13 +4,19 @@
 
 [FOC 公共器件](01_rules/FOC-CIS.md) · [新增器件表](05_cis_database/reports/foc_public_import.csv) · [封装优化与旧名迁移](01_rules/Package-Quality.md) · [活动 CIS 与停用记录](01_rules/CIS-Active.md) · [源图恢复和 43 项核对](01_rules/CIS-43.md) · [上轮符号与封装变动](01_rules/CIS-225.md) · [CIS 与封装验收说明](01_rules/CIS-Footprint-Audit.md) · [逐件核对表](05_cis_database/reports/cis_audit.csv) · [27 项修复记录](05_cis_database/reports/footprint_repairs_27.csv) · [295 项检索结果](05_cis_database/reports/cis_lookup_295.csv)
 
+## 更新既有项目时请注意
+
+[P0 修订说明](01_rules/P0-Review.md) 涵盖 25 项装配核查。SIM5320 的活动 CIS 记录已切换为 80 脚版，51 为 GPIO1，52 为 GPIO41。旧版 conn_sim_83p_p100_smd 仅供检查历史工程，禁止用于新板。AD9694、PMA2 和 AXK 等封装有铜面或开窗变化。请在工程副本中更新缓存，复核网表、板边和 CAM。
+
+[三款独立封装与选型限制](01_rules/FOC-CIS.md#按采购料号区分封装) 包括讯普三针侧插、首韩八针侧插和星坤四焊脚按键。保留原 302 条 CIS 关联。
+
 ## 当前资产概览
 
 | 资产类型 | 数量 | 说明 |
 |---|---:|---|
-| 焊盘（`.pad`） | **2,586** | `mechanical` (99) / `smd` (943) / `through_hole` (1,442) / `via` (102)，全部 `<= 16.6` |
-| [3D 模型](05_3d_step/README.md) | **306** | 466 个封装已绑定 STEP，覆盖 302/302 条活动器件，其中 12 条仅供布局占位。详见 [25 条装配待核记录](05_3d_step/cis_pending_20261229.csv)，见 [映射清单](05_3d_step/mapping.csv) 和 [更名对照](05_3d_step/rename.csv) |
-| PCB 封装（`.psm`） | **1,479** | 按 12 大类归档，均有同目录同名 DRA，全部通过隔离实载检查，全部 `<= 16.6` |
+| 焊盘（`.pad`） | **2,601** | `mechanical` (99) / `smd` (958) / `through_hole` (1,442) / `via` (102)，全部 `<= 16.6` |
+| [3D 模型](05_3d_step/README.md) | **309** | 470 个封装已绑定 STEP，覆盖 302/302 条活动器件，其中 12 条仅供布局占位。[25 项复核中有 14 项仍待实物确认](05_3d_step/cis_pending_20261229.csv)，见 [映射清单](05_3d_step/mapping.csv) 和 [更名对照](05_3d_step/rename.csv) |
+| PCB 封装（`.psm`） | **1,483** | 按 12 大类归档，均有同目录同名 DRA，全部通过隔离实载检查，全部 `<= 16.6` |
 | 原理图库（`.olb`） | **30** | 小写规范化命名，工作区与 `06_released/olb` 1:1 一致 |
 | CIS 数据库记录 | **302** | 11 张表（`Verified=302`, `Pending=0`），无悬空封装引用、无重复项 |
 
@@ -45,7 +51,7 @@ Cadence_lib/
 │   └── via/
 ├── 03_footprint/                     # .dra / .psm 封装分类工作库
 │   ├── capacitor/                    # 95 .psm
-│   ├── connector/                    # 499 .psm
+│   ├── connector/                    # 502 .psm
 │   ├── crystal_oscillator/           # 37 .psm
 │   ├── diode/                        # 41 .psm
 │   ├── fuse/                         # 1 .psm
@@ -54,7 +60,7 @@ Cadence_lib/
 │   ├── mechanical/                   # 124 .psm
 │   ├── module/                       # 48 .psm
 │   ├── resistor/                     # 22 .psm
-│   ├── switch/                       # 19 .psm
+│   ├── switch/                       # 20 .psm
 │   └── transistor/                   # 3 .psm
 ├── 04_capture_symbol/                # .olb 原理图符号工作库（30 个）
 ├── 05_3d_step/                       # STEP、映射、更名及待核清单
@@ -73,8 +79,8 @@ Cadence_lib/
 │       ├── enumerate_olb.tcl
 │       └── New-FootprintTemplate.il
 ├── 06_released/                      # 扁平发布副本（供 Cadence 运行时加载）
-│   ├── pad/                          # 2,586 .pad
-│   ├── psm/                          # 1,479 .psm
+│   ├── pad/                          # 2,601 .pad
+│   ├── psm/                          # 1,483 .psm
 │   └── olb/                          # 30 .olb
 ├── .agents/skills/
 │   └── cadence-166-cis-library/      # Agent 维护与手册建库 Skill

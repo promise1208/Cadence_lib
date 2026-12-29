@@ -1,0 +1,4 @@
+﻿"Footprint","OrderCode","CatalogID","StepFile","Drawing","ModelSource","CIS_rows","Status"
+"conn_xunpu_mx125_3pwb","XUNPU WAFER-MX1.25-3PWB","C3029360","lc_c3029360.stp","https://atta.szlcsc.com/upload/public/pdf/source/20220527/5ACBB683E384B6AD06743F272F933620.pdf","https://www.lceda.cn/api/products/C3029360/components","0","Independent footprint. Confirm mating face and pin 1."
+"conn_shouhan_125_8p_wt","SHOU HAN 1.25-8P WT","C2681529","lc_c2681529.stp","https://datasheet.lcsc.com/datasheet/pdf/0b8b7f1f26127d34fd92c1ad07c3dad8.pdf?productCode=C2681529","https://www.lceda.cn/api/products/C2681529/components","0","Independent footprint. Confirm tab height and pin 1."
+"sw_xkb_ts1185ec_c_d_b","XKB TS-1185EC-C-D-B","C318893","lc_c318893.stp","https://datasheet.lcsc.com/datasheet/pdf/3b3fc521c3e2e54eef643f7e79a9c57b.pdf?productCode=C318893","https://www.lceda.cn/api/products/C318893/components","0","Independent footprint. Check terminal pairing by continuity."
